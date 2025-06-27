@@ -120,3 +120,36 @@ graph TD
     class D,E external;
     class F,G,H db;
 ```
+
+
+***
+
+# Typing interface
+
+In the typing test page, the page will capture the user key pressed events.
+If the character is the correct key to be pressed, the letter should be displayed in green. Otherwise, red. The keys that were not pressed yet should be displayed in gray or with the default color.
+Each character should be displayed with a separated tag to provide control over the styles and behavior.
+
+![Screenshot 2025-06-27 at 10 05 55](https://github.com/user-attachments/assets/bff433b0-c39f-454c-b960-5047e835959a)
+
+![Screenshot 2025-06-27 at 10 04 49](https://github.com/user-attachments/assets/2288fb88-5092-4a8b-a699-9d25bd9fcb1f)
+
+```html
+<div class="screenBasic-word">
+   <div class="letter letter--basic screenBasic-letter     is-wrong animate animate--shake animate--d-025" id="id0.3502432967440461" aria-describedby="tooltip_0x2pwgit4u" data-wrong="f">M</div>
+   <div class="letter letter--basic screenBasic-letter     is-right" data-wrong="s">a</div>
+   <div class="letter letter--basic screenBasic-letter     is-wrong animate animate--shake animate--d-025" data-wrong="f">k</div>
+   <div class="letter letter--basic screenBasic-letter     is-active">e</div>
+   <div class="letter letter--basic screenBasic-letter    ">&nbsp;</div>
+</div>
+```
+
+*** 
+
+# Typing test modes
+
+I'd like to have those three typing modes:
+
+- fixed text length (300 words, 1000 words, etc.) - the last tipped character will end the test (if the key is pressed correctly or not)
+- fixed time (1min, 3min, 5min, 10min) - in this case the text should be unlimited
+- unlimited text and time - a special button (html tag or keyboard key) should define when the test finishes
