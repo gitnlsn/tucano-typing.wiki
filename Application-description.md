@@ -129,6 +129,8 @@ I'd like to have those three typing modes:
 
 *** 
 
+# Manually typed description
+
 Tucano typing is a platform where the use can practice typing.
 
 The project is composed of a frontend application and a backend application.
@@ -150,12 +152,12 @@ At this point, two tables are necessary:
 - pressed keys fingerprints table 
     - timestamp
     - presed key
-- metrics table: 
+- performed tests table with metrics: 
     - speed (wpm)
-    - accuracy 
+    - accuracy
     - timestamp (when the metrics were calculated)
 
-The applicaiton as whole needs authentication, which will be implemented with google oauth.
+The application as whole needs authentication, which will be implemented with google oauth.
 Another table will be necessary (Users table).
 
 In the frontend another page will display a scoreboard.
