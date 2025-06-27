@@ -62,3 +62,61 @@ Another table will be necessary (Users table).
 In the frontend another page will display a scoreboard.
 
 The user will be able to control if their data is public or private. When he decided to have the data private, the scoreboard will present the data in anonymous way since the backend service.
+
+
+```mermaid
+graph TD
+    subgraph User Interaction
+        A[Frontend UI]
+    end
+
+    subgraph Services
+        B[Backend Service]
+        D[AI Text Generation]
+        E[Google OAuth]
+    end
+
+    subgraph Database
+        F[Users Table]
+        G[Pressed Keys Fingerprints Table]
+        H[Metrics Table]
+    end
+
+    %% User to Frontend
+    User -- "1. Start Test & Type" --> A;
+    User -- "Login Request" --> E;
+
+
+    %% Frontend to Backend
+    A -- "2 - Keystroke Fingerprint (timestamps, keys)" --> B;
+    A -- "Request for Test Text" --> B;
+    A -- "Request for Scoreboard/Metrics" --> B;
+
+    %% Backend to Frontend
+    B -- "Generated Test Text" --> A;
+    B -- "3 - Calculated Metrics (WPM, Accuracy) & Scoreboard" --> A;
+
+    %% Backend to External Services
+    B -- "Authentication Validation" --> E;
+    B -- "Request to Generate Text" --> D;
+    D -- "Generated Text" --> B;
+
+
+    %% Backend to Database
+    B -- "4 - Store User Info" --> F;
+    B -- "5 - Store Fingerprint Data" --> G;
+    B -- "6 - Store Test Results" --> H;
+    B -- "Read User & Metrics Data" --> F;
+    B -- "Read User & Metrics Data" --> H;
+
+    %% Styling
+    classDef frontend fill:#E8D4FC,stroke:#9673B8,stroke-width:2px;
+    classDef backend fill:#D4E4F4,stroke:#6B96C2,stroke-width:2px;
+    classDef db fill:#D5E8D4,stroke:#82B366,stroke-width:2px;
+    classDef external fill:#FFF2CC,stroke:#D6B656,stroke-width:2px;
+
+    class A frontend;
+    class B backend;
+    class D,E external;
+    class F,G,H db;
+```
