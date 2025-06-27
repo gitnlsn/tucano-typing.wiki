@@ -150,6 +150,12 @@ Each character should be displayed with a separated tag to provide control over 
 
 I'd like to have those three typing modes:
 
-- fixed text length (300 words, 1000 words, etc.) - the last tipped character will end the test (if the key is pressed correctly or not)
-- fixed time (1min, 3min, 5min, 10min) - in this case the text should be unlimited
-- unlimited text and time - a special button (html tag or keyboard key) should define when the test finishes
+### Fixed text length
+- 300 words, 1000 words, etc.
+- the last tipped character will end the test (if the key is pressed correctly or not)
+
+### fixed time (1min, 3min, 5min, 10min)
+- In this case the text should be unlimited
+
+### unlimited text and time
+- a special button (html tag or keyboard key) should define when the test finishes
